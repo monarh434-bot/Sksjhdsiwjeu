@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Diamond Fortune Casino</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar glass">
+      <div class="brand-wrap">
+        <img src="logo.jpg" alt="Diamond Fortune" class="brand-logo" onerror="this.style.display='none'" />
+        <div>
+          <div class="eyebrow">Diamond Fortune Casino</div>
+          <h1>Black / Silver<br />Premium UI</h1>
+        </div>
+      </div>
+      <button class="icon-btn" id="infoBtn" aria-label="Информация по слоту">
+        <img src="info.svg" alt="info" />
+      </button>
+    </header>
+
+    <main class="viewport-card glass">
+      <section class="screen screen-home active" data-screen="home">
+        <div class="hero-row">
+          <div>
+            <div class="status-pill">Online Demo</div>
+            <h2>Аккуратный чёрно-серебристый стиль</h2>
+            <p>Одна мобильная сцена без лишнего скролла. Карточки игр, кошелёк, профиль и слот внутри одного экрана.</p>
+          </div>
+          <div class="stats-grid compact">
+            <div class="stat-card"><span>Баланс</span><strong id="balanceHome">1250.00 USDT</strong></div>
+            <div class="stat-card"><span>Max Win</span><strong>3000x</strong></div>
+          </div>
+        </div>
+
+        <div class="games-grid">
+          <button class="game-card active open-slot" data-screen-target="slot">
+            <img src="slot.svg" alt="Slots" />
+            <span>Diamond Bonanza</span>
+            <small>Single screen slot</small>
+          </button>
+          <button class="game-card">
+            <img src="mines.svg" alt="Mines" />
+            <span>Mines</span>
+            <small>Скоро</small>
+          </button>
+          <button class="game-card">
+            <img src="dice.svg" alt="Dice" />
+            <span>Dice</span>
+            <small>Скоро</small>
+          </button>
+          <button class="game-card">
+            <img src="crash.svg" alt="Crash" />
+            <span>Crash</span>
+            <small>Скоро</small>
+          </button>
+        </div>
+      </section>
+
+      <section class="screen screen-slot" data-screen="slot">
+        <div class="slot-top-row">
+          <div>
+            <div class="screen-label">Featured Slot</div>
+            <h2>Diamond Bonanza</h2>
+            <p class="slot-copy">Демо-режим для презентации UI. Прокрутка, реальные иконки, суммирование множителей бомб, без скаттеров и без кнопки покупки бонуса.</p>
+          </div>
+          <div class="slot-actions-top">
+            <button class="ghost-btn" id="slotInfoBtn">Инфо</button>
+            <button class="primary-btn" id="openWalletFromSlot">Кошелёк</button>
+          </div>
+        </div>
+
+        <div class="slot-machine glass-dark">
+          <div class="reels-head">
+            <div class="mini-stat"><span>Bet</span><strong><input id="betInput" type="number" min="1" max="500" step="1" value="20" /></strong></div>
+            <div class="mini-stat"><span>Bomb Total</span><strong id="bombTotal">0x</strong></div>
+            <div class="mini-stat"><span>Last Win</span><strong id="lastWin">0.00</strong></div>
+          </div>
+
+          <div class="reels" id="reels"></div>
+
+          <div class="slot-footer-row">
+            <div class="controls-group">
+              <button class="control-btn" id="minusBet">-</button>
+              <button class="spin-btn" id="spinBtn">Крутить</button>
+              <button class="control-btn" id="plusBet">+</button>
+            </div>
+            <div class="result-box">
+              <div>Сумма множителей бомб: <strong id="bombSummary">0x</strong></div>
+              <div>Итоговый множитель: <strong id="roundMultiplier">0x</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen screen-wallet" data-screen="wallet">
+        <div class="screen-label">Wallet</div>
+        <h2>Кошелёк</h2>
+        <div class="wallet-grid">
+          <div class="wallet-card glass-dark"><span>Основной баланс</span><strong id="walletBalance">1250.00 USDT</strong></div>
+          <div class="wallet-card glass-dark"><span>Demo turnover</span><strong id="turnoverValue">0.00 USDT</strong></div>
+          <div class="wallet-card glass-dark"><span>Последний win</span><strong id="walletLastWin">0.00 USDT</strong></div>
+          <div class="wallet-card glass-dark"><span>Статус</span><strong>Demo mode</strong></div>
+        </div>
+        <div class="wallet-actions">
+          <button class="primary-btn disabled">Deposit</button>
+          <button class="ghost-btn disabled">Withdraw</button>
+        </div>
+      </section>
+
+      <section class="screen screen-profile" data-screen="profile">
+        <div class="screen-label">Profile</div>
+        <h2>Профиль</h2>
+        <div class="profile-card glass-dark">
+          <img src="profile.svg" alt="profile" class="profile-avatar" />
+          <div>
+            <strong>@guest</strong>
+            <p>Telegram Mini App UI preview. Здесь будет подключение Telegram данных позже.</p>
+          </div>
+        </div>
+        <div class="profile-list">
+          <div class="profile-item glass-dark"><span>Тема</span><strong>Black / Silver</strong></div>
+          <div class="profile-item glass-dark"><span>Slot Mode</span><strong>Demo Presentation</strong></div>
+          <div class="profile-item glass-dark"><span>Bonus Buy</span><strong>Off</strong></div>
+          <div class="profile-item glass-dark"><span>Scatters</span><strong>Off</strong></div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav glass">
+      <button class="nav-item active" data-screen-target="home"><img src="home.svg" alt="Главная" /><span>Главная</span></button>
+      <button class="nav-item" data-screen-target="slot"><img src="slot.svg" alt="Игры" /><span>Игры</span></button>
+      <button class="nav-item" data-screen-target="wallet"><img src="wallet.svg" alt="Кошелёк" /><span>Кошелёк</span></button>
+      <button class="nav-item" data-screen-target="profile"><img src="profile.svg" alt="Профиль" /><span>Профиль</span></button>
+    </nav>
+  </div>
+
+  <div class="modal" id="infoModal" hidden>
+    <div class="modal-card glass">
+      <div class="modal-head">
+        <h3>Информация по слоту</h3>
+        <button class="icon-btn small" id="closeInfoBtn">✕</button>
+      </div>
+      <ul>
+        <li>Демо-механика c прокруткой барабанов и анимацией выпадения.</li>
+        <li>Бомбы содержат множители и складываются в одном раунде.</li>
+        <li>Нет скаттеров и нет покупки бонуски.</li>
+        <li>В этой демо-сборке проигрыш отключён, чтобы показывать UI и анимации на презентации.</li>
+        <li>Лимит одного раунда — 3000x от ставки.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
